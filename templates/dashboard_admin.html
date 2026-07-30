@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin - Kelola Data Skripsi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0b1220;
+        --maroon: #7a1739;
+        --maroon-light: #a8355c;
+        --maroon-bg: rgba(122, 23, 57, 0.07);
+        --gold: #c9a227;
+        --gold-soft: #e6cf8f;
+        --gold-bg: rgba(201, 162, 39, 0.12);
+        --green: #2f7d4f;
+        --green-bg: rgba(47, 125, 79, 0.08);
+        --paper: #fbf8f2;
+        --paper-dim: #f1ecdf;
+        --text-ink: #1b2333;
+        --slate: #656d7a;
+        --line: rgba(27, 35, 51, 0.12);
+        --radius: 4px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        color: var(--text-ink);
+        background: var(--paper);
+        min-height: 100vh;
+      }
+
+      .topbar {
+        position: relative;
+        background: var(--ink);
+        color: #eef0f5;
+        overflow: hidden;
+      }
+
+      .topbar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 38px,
+          rgba(255, 255, 255, 0.045) 39px
+        );
+        pointer-events: none;
+      }
+
+      .topbar-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .topbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .topbar-brand svg {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+      }
+
+      .topbar-brand .t1 {
+        font-family: "Fraunces", serif;
+        font-size: 1.05rem;
+        font-weight: 500;
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      .topbar-brand .t2 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(238, 240, 245, 0.55);
+        margin: 0;
+      }
+
+      .topbar-user {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .role-pill {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        border: 1px solid rgba(230, 207, 143, 0.35);
+        padding: 3px 8px;
+        border-radius: 3px;
+      }
+
+      .user-name {
+        font-size: 0.85rem;
+        color: rgba(238, 240, 245, 0.85);
+      }
+
+      .btn-ghost {
+        font-family: "Inter", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #eef0f5;
+        text-decoration: none;
+        border: 1px solid rgba(238, 240, 245, 0.3);
+        padding: 0.4rem 0.85rem;
+        border-radius: 3px;
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--gold-soft);
+        background: rgba(230, 207, 143, 0.08);
+      }
+
+      .page {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem 4rem;
+        display: flex;
+        gap: 1.75rem;
+        align-items: flex-start;
+      }
+
+      .col-form {
+        width: 340px;
+        flex-shrink: 0;
+      }
+
+      .col-table {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .card-modern {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+
+      .card-head {
+        padding: 1.15rem 1.5rem;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .card-head .eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--maroon);
+        margin: 0 0 0.35rem;
+      }
+
+      .card-head h2 {
+        font-family: "Fraunces", serif;
+        font-weight: 500;
+        font-size: 1.25rem;
+        margin: 0;
+      }
+
+      .count-tag {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        color: var(--slate);
+        border: 1px solid var(--line);
+        padding: 3px 9px;
+        border-radius: 3px;
+        white-space: nowrap;
+      }
+
+      .card-body {
+        padding: 1.5rem;
+      }
+
+      .alert-modern {
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--maroon);
+        background: var(--paper);
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius);
+        font-size: 0.85rem;
+        margin-bottom: 1.3rem;
+      }
+
+      .alert-modern.success {
+        border-left-color: var(--green);
+      }
+
+      .alert-modern.warning {
+        border-left-color: var(--gold);
+      }
+
+      .field {
+        margin-bottom: 1.3rem;
+      }
+
+      .field label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--slate);
+        margin-bottom: 0.5rem;
+      }
+
+      .field textarea,
+      .field select,
+      .field input {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+        padding: 0.6rem 0.75rem;
+        font-family: "Inter", sans-serif;
+        font-size: 0.9rem;
+        color: var(--text-ink);
+        transition: border-color 0.15s ease;
+      }
+
+      .field textarea {
+        resize: vertical;
+      }
+
+      .field textarea:focus,
+      .field select:focus,
+      .field input:focus {
+        outline: none;
+        border-color: var(--maroon);
+        box-shadow: 0 0 0 3px var(--maroon-bg);
+      }
+
+      .btn-submit {
+        width: 100%;
+        border: none;
+        background: var(--maroon);
+        color: #fbf8f2;
+        font-family: "Inter", sans-serif;
+        font-weight: 600;
+        font-size: 0.88rem;
+        padding: 0.7rem 1rem;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+
+      .btn-submit:hover {
+        background: var(--maroon-light);
+      }
+
+      .btn-submit:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .table-scroll {
+        max-height: 560px;
+        overflow-y: auto;
+      }
+
+      .table-modern {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        table-layout: fixed;
+      }
+
+      .table-modern th {
+        text-align: left;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--slate);
+        border-bottom: 1px solid var(--line);
+        padding: 0.7rem 0.75rem;
+        background: var(--paper-dim);
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+
+      .table-modern td {
+        padding: 0.7rem 0.75rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        word-wrap: break-word;
+      }
+
+      .table-modern tr:last-child td {
+        border-bottom: none;
+      }
+
+      .table-modern tr:hover td {
+        background: var(--paper);
+      }
+
+      .col-id {
+        width: 44px;
+      }
+      .col-status {
+        width: 96px;
+      }
+      .col-year {
+        width: 68px;
+      }
+      .col-action {
+        width: 60px;
+        text-align: center;
+      }
+
+      .stamp {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 3px;
+        white-space: nowrap;
+        display: inline-block;
+      }
+
+      .stamp.accepted {
+        color: var(--green);
+        background: var(--green-bg);
+        border: 1px solid rgba(47, 125, 79, 0.25);
+      }
+
+      .stamp.rejected {
+        color: var(--maroon);
+        background: var(--maroon-bg);
+        border: 1px solid rgba(122, 23, 57, 0.25);
+      }
+
+      .link-delete {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        color: var(--maroon);
+        text-decoration: none;
+        border-bottom: 1px dotted var(--maroon);
+      }
+
+      .link-delete:hover {
+        color: var(--maroon-light);
+        border-color: var(--maroon-light);
+      }
+
+      @media (max-width: 900px) {
+        .page {
+          flex-direction: column;
+        }
+        .col-form {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .topbar-inner {
+          padding: 1rem 1.25rem;
+        }
+        .page {
+          padding: 1.75rem 1.25rem 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle
+              cx="60"
+              cy="60"
+              r="58"
+              fill="none"
+              stroke="rgba(230,207,143,0.35)"
+              stroke-width="1.5"
+            />
+            <circle
+              cx="60"
+              cy="60"
+              r="36"
+              fill="none"
+              stroke="#e6cf8f"
+              stroke-width="1.5"
+            />
+            <text
+              x="60"
+              y="56"
+              text-anchor="middle"
+              font-family="Fraunces, serif"
+              font-size="21"
+              font-weight="500"
+              fill="#eef0f5"
+            >
+              UNP
+            </text>
+            <text
+              x="60"
+              y="72"
+              text-anchor="middle"
+              font-family="IBM Plex Mono, monospace"
+              font-size="6.5"
+              letter-spacing="2"
+              fill="rgba(238,240,245,0.55)"
+            >
+              1996
+            </text>
+          </svg>
+          <div>
+            <p class="t1">Panel Dosen Penguji / Kaprodi</p>
+            <p class="t2">Universitas Nusa Putra</p>
+          </div>
+        </div>
+        <div class="topbar-user">
+          <span class="role-pill">Admin</span>
+          <span class="user-name">{{ session.nama }}</span>
+          <a href="/logout" class="btn-ghost">Keluar</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="page">
+      <div class="col-form">
+        <div class="card-modern">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Data baru</p>
+              <h2>Tambah judul historis</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            {% with messages = get_flashed_messages(with_categories=true) %} {%
+            if messages %} {% for category, message in messages %}
+            <div class="alert-modern {{ category }}">{{ message }}</div>
+            {% endfor %} {% endif %} {% endwith %}
+
+            <form action="/admin/add" method="POST">
+              <div class="field">
+                <label for="judul">Judul skripsi</label>
+                <textarea
+                  id="judul"
+                  name="judul"
+                  rows="3"
+                  required
+                  placeholder="Masukkan judul skripsi baru..."
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="status">Status repositori</label>
+                <select id="status" name="status" required>
+                  <option value="Diterima">Diterima</option>
+                  <option value="Ditolak">Ditolak</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tahun">Tahun rilis</label>
+                <input
+                  type="number"
+                  id="tahun"
+                  name="tahun"
+                  value="2024"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn-submit">
+                Simpan ke database
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-table">
+        <div class="card-modern">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Repositori</p>
+              <h2>Dataset judul historis</h2>
+            </div>
+            <span class="count-tag">Total {{ skripsi_list|length }}</span>
+          </div>
+          <div class="card-body" style="padding: 0">
+            <div class="table-scroll">
+              <table class="table-modern">
+                <thead>
+                  <tr>
+                    <th class="col-id">ID</th>
+                    <th>Judul skripsi</th>
+                    <th class="col-status">Status</th>
+                    <th class="col-year">Tahun</th>
+                    <th class="col-action">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in skripsi_list %}
+                  <tr>
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.judul }}</td>
+                    <td>
+                      {% if item.status == 'Diterima' %}
+                      <span class="stamp accepted">Diterima</span>
+                      {% else %}
+                      <span class="stamp rejected">Ditolak</span>
+                      {% endif %}
+                    </td>
+                    <td>{{ item.tahun }}</td>
+                    <td class="col-action">
+                      <a
+                        href="/admin/delete/{{ item.id }}"
+                        class="link-delete"
+                        onclick="
+                          return confirm(
+                            'Apakah Anda yakin ingin menghapus judul ini?',
+                          );
+                        "
+                        >Hapus</a
+                      >
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

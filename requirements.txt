@@ -1,0 +1,8 @@
+flask
+pandas
+numpy
+joblib
+gensim
+nltk
+scikit-learn
+Sastrawi
